@@ -1,0 +1,121 @@
+<HTML lang = "en">
+<HEAD>
+    <meta charset = "UTF-8">
+    <meta name = "viewport" content = "width=device-width, initial-scale=1.0">
+    <title>Weather</title>
+    <link rel = "stylesheet" href = "https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap">
+    <link rel = "stylesheet" href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel = "stylesheet" href = "style.css">
+    
+</HEAD>
+<BODY>
+   
+    <div class="container">
+    <div>
+        <h1>Weather App</h1>
+        <p>... as predicted and interpretted by Seth Hahn</p>
+    </div>
+    <div class="location-section">
+        <h2>Set Location <img src="pin.webp" width="20" height="20"></h2>
+    <div class="search-group">
+    <div class="search-container">
+        <input type="text" id="cityInput" placeholder="Enter City, State, Country">
+        <div id="autocomplete-dropdown" class="hidden"></div>
+    </div>
+    <button id="getWeatherBtn">Get Weather</button>
+
+        <!-- your info popup content -->
+    </div>
+</div>
+    </div>
+
+    <!--errorMessage hidden until error occurs, then displays error message to user.-->
+    <div id = "errorMessage" style="display: none;"></div>
+    
+    <!--Same thing as errorMessage, but for loading indicator.-->
+    <div id = "loadingIndicator" style="display: none;">Loading...</div>
+    <div id="single-result" class="hidden">
+
+<!-- This is the table that encompasses both the map and the data to the right-->
+  <!-- map left, stats right -->
+  <table id="weather-table">
+    <tr>
+      <!-- spans the stat rows vertically -->
+      <td id="map-cell" rowspan="7">
+        <div id="weather-map"></div>
+        <div id="map-layer-controls">
+          <button onclick="setMapLayer('clouds_new', event)">Clouds</button>
+          <button onclick="setMapLayer('precipitation_new', event)">Rain</button>
+          <button onclick="setMapLayer('wind_new', event)">Wind</button>
+          <button onclick="setMapLayer('temp_new', event)">Temp</button>
+        </div>
+      </td>
+      <!-- City + icon row -->
+      <td id="city-header" colspan="2">
+        <img id="display-icon" src="" alt="weather icon">
+        <br>
+        <span id="display-city"></span>
+        <br>
+        <span id="display-description"></span>
+      </td>
+    </tr>
+    <tr>
+      <td class="stat-label">Temperature</td>
+      <td class="stat-value">
+        <span id="display-temp"></span>
+        <button id="unit-toggle" onclick="toggleUnit()">Switch to °F</button>
+      </td>
+    </tr>
+    <tr>
+      <td class="stat-label">Feels Like</td>
+      <td class="stat-value"><span id="display-feels"></span></td>
+    </tr>
+    <tr>
+      <td class="stat-label">Min / Max</td>
+      <td class="stat-value"><span id="display-minmax"></span></td>
+    </tr>
+    <tr>
+      <td class="stat-label">Humidity</td>
+      <td class="stat-value"><span id="display-humidity"></span></td>
+    </tr>
+    <tr>
+      <td class="stat-label">Wind</td>
+      <td class="stat-value"><span id="display-wind"></span></td>
+    </tr>
+    <tr>
+      <td class="stat-label">Pressure</td>
+      <td class="stat-value"><span id="display-pressure"></span></td>
+    </tr>
+
+    <!-- FORECAST ROW: spans full width -->
+    <tr>
+      <td colspan="3" id="forecast-row">
+        <div id="forecast-tabs"></div>
+        <div id="forecast-detail"></div>
+        <div id = "hourly-strip-wrapper"><div id = "hourly-strip"></div></div>
+      </td>
+    </tr>
+  </table>
+
+</div>
+
+    <!-- I don't think my loading indicator is working, or my error message-->
+
+    <!---Canvas that should be hidden until city searched.-->
+    <canvas id = "weatherCard" width = "300" height = "150"></canvas>
+
+
+
+
+
+    <div class = "footer">
+        <p>Created by Seth Hahn</p>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+
+    </BODY>
+</HTML>
+

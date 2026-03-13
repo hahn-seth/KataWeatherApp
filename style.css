@@ -1,0 +1,403 @@
+.hidden {
+    display : none !important;
+}
+
+:root {
+    --radius: 12px;
+    --border: #cccccc;
+    --primary: #3498db;
+    --primary-dark: #2980b9;
+    --card-bg: rgba(255, 255, 255, 0.95);
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+    background-color: lightblue;
+}
+
+.weather div{
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.App {
+    text-align: center;
+}
+
+.App-logo {
+    animation: App-logo-spin infinite 20s linear;
+    height: 80px;
+}
+
+.App-header {
+    background-color: #222;
+    height: 150px;
+    padding: 20px;
+    color: white;
+}
+
+.App-intro {
+    font-size: large;
+}
+
+@keyframes App-logo-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+input[type='text']{
+    padding: 15px;
+    width: 300px;
+    margin: 15px 0;
+}
+
+button{
+    background: #3498db;
+    background-image: -webkit-linear-gradient(top, #3498db, #2980b9);
+    background-image: -moz-linear-gradient(top, #3498db, #2980b9);
+    background-image: -ms-linear-gradient(top, #3498db, #2980b9);
+    background-image: -o-linear-gradient(top, #3498db, #2980b9);
+    background-image: linear-gradient(to bottom, #3498db, #2980b9);
+    -webkit-border-radius: 28;
+    -moz-border-radius: 28;
+    border-radius: 28px;
+    font-family: Arial;
+    color: #ffffff;
+    font-size: 20px;
+    padding: 10px 20px 10px 20px;
+    text-decoration: none;
+}
+
+.error{
+    color:red;
+}
+
+
+/* Header -------------------------------------------*/
+/* Compact header - title and search on the same line */
+.container {
+    background: var(--card-bg);
+    padding: 15px 25px;
+    margin-bottom: 25px;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* Left side with title and subtitle */
+.container h1 {
+    font-size: 1.8rem;
+    color: #2c3e50;
+    margin: 0;
+    position: relative;
+}
+
+
+.container p {
+    color: #7f8c8d;
+    font-style: italic;
+    margin: 5px 0 0 0;
+    font-size: 0.9rem;
+}
+
+/* Right side with location label and search controls */
+.location-section {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.location-section h2 {
+    font-size: 1.2rem;
+    color: #2c3e50;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin: 0;
+}
+
+.search-group {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+#cityInput {
+    padding: 10px 15px;
+    width: 250px;
+    border: 2px solid var(--border);
+    border-radius: 25px;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+#cityInput:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+#getWeatherBtn {
+    background: var(--primary);
+    border: none;
+    border-radius: 25px;
+    padding: 10px 25px;
+    color: white;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+#getWeatherBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+/* End of Header -------------------------------------------*/
+
+
+/* Map container -------------------------------------------*/
+
+#weather-map {
+    height: 400px;
+    border-radius: var(--radius);
+    width: 100%;
+    border: 1px solid var(--border);
+}
+
+#map-layer-controls {
+    display:flex;
+    gap : 8px;
+    margin-bottom : 20px;
+}
+
+#map-layer-controls button {
+    padding : 8px 16px;
+    border : none;
+    background-color : var(--primary);
+    color : white;
+    border-radius : 4px;
+    cursor : pointer;
+}
+
+/* End of Map container -------------------------------------------*/
+
+
+/* Weather table -------------------------------------------*/
+#weather-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+#map-cell {
+    width: 60%;
+    vertical-align: top;
+    padding: 12px;
+}
+
+/* The td containing city header + all stats */
+#weather-table tr:first-child td:last-child,
+#weather-table tr td.stat-label,
+#weather-table tr td.stat-value {
+    vertical-align: middle;
+}
+
+/* Make the stats section fill available height and push to bottom */
+#weather-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    height: 100%;
+}
+
+#city-header {
+    text-align: center;
+    font-size: 1.4rem;
+    font-weight: bold;
+    padding: 16px;
+}
+
+.stat-label {
+    padding: 10px 16px;
+    color: black;
+    font-weight: bold;
+    width: 120px;
+    text-align: left;
+}
+
+.stat-value {
+    padding: 10px 16px;
+    text-align: left;
+}
+#single-result {
+    text-align: center;
+}
+
+#city-header {
+    text-align: center;
+    font-size: 1.4rem;
+    font-weight: bold;
+    padding: 16px;
+    vertical-align: top;
+}
+
+#display-icon {
+    display: block;
+    margin: 0 auto;
+
+}
+
+#display-city {
+    display: block;
+    margin-top: 4px;
+}
+#display-description {
+    display: block;
+    font-size: 1rem;
+    font-weight: normal;
+    color: #555;
+    margin-top: 4px;
+}
+/* End of Weather Table -------------------------------------------*/
+
+
+/* Forecast table -------------------------------------------*/
+
+#forecast-tabs button.active {
+    background: #2980b9;
+    font-weight: bold;
+}
+
+#forecast-detail {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    font-weight: bold;
+}
+
+#forecast-row {
+    padding: 16px;
+    border-top: 2px solid #ddd;
+    text-align: center;
+}
+
+#forecast-tabs {
+    display: inline-flex; 
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+/* Hourly forecast strip -------------------------------------------*/
+#hourly-strip-wrapper {
+    display: flex;
+    justify-content: center;
+    overflow-x: auto;          
+    padding: 12px 0;
+    margin-top: 16px;
+    border-top: 1px solid white;
+    scrollbar-width: thin;
+}
+
+
+#hourly-strip {
+    display: flex;
+    gap: 12px;
+    flex-shrink: 0; 
+}
+
+.hourly-card {
+    min-width: 90px;         
+    text-align: center;
+    background: lightblue;
+    border-radius: var(--radius);
+    border-color:black;
+    border-style: solid;
+    border-width: 2px;
+    padding: 10px 8px;
+    flex-shrink: 0;          
+}
+
+.hourly-time {
+    font-weight: bold;
+    font-size: 0.85rem;
+    color: #2c3e50;
+    margin-bottom: 4px;
+}
+
+.hourly-temp {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--primary);
+    margin: 4px 0;
+}
+
+.hourly-desc {
+    font-size: 0.75rem;
+    color: black;
+    margin-bottom: 6px;
+}
+
+.hourly-meta {
+    font-size: 0.75rem;
+    color: black;
+    margin-top: 2px;
+}
+
+/* End of Forecast table -------------------------------------------*/
+
+
+/*Unit toggle buttons -------------------------------------------*/
+/* Not sure that I like the current buttons but the toggle definitely needs to be smaller */
+#unit-toggle {
+    font-size: 13px;
+    padding: 4px 10px;
+    margin-left: 10px;
+    border-radius: 12px;
+}
+
+/* Autocomplete dropdown -------------------------------------------*/
+.search-container {
+    position: relative;   /* dropdown positions itself relative to this */
+}
+
+#autocomplete-dropdown {
+    position: absolute;
+    top: 100%;           
+    left: 0;
+    width: 100%;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    z-index: 1000;        
+    max-height: 220px;
+    overflow-y: auto;
+}
+
+.dropdown-item {
+    padding: 10px 15px;
+    font-size: 0.9rem;
+    color: #2c3e50;
+    cursor: pointer;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.dropdown-item:last-child {
+    border-bottom: none;
+}
+
+.dropdown-item:hover {
+    background: #f0f7ff;
+    color: var(--primary);
+}
+/* End of Autocomplete dropdown -------------------------------------------*/
